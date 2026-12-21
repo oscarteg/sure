@@ -4,6 +4,14 @@ class Provider::BunqAdapter < Provider::Base
 
   Provider::Factory.register("BunqAccount", self)
 
+  declares_connection key: "bunq", name: "bunq", panel: true,
+                      metadata: { region: "EU", kinds: %w[Bank], maturity: :alpha, logo_text: "BQ", logo_color: nil, domain: "bunq.com" },
+                      lists: {
+                        settings_page: %i[active ordered],
+                        settings_panel: %i[active ordered],
+                        accounts_index: ->(items) { items.active.ordered.with_attached_logo.includes(:bunq_accounts) }
+                      }
+
   def self.supported_account_types
     %w[Depository]
   end
